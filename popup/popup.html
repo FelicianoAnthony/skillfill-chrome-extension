@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Filler</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>App Filler</h1>
+      <p class="subtitle">Auto-fill skills on job applications</p>
+    </header>
+
+    <!-- Skills List -->
+    <div class="section">
+      <div class="section-header">
+        <h2>Your Skills</h2>
+      </div>
+      <div id="skills-list" class="skills-list">
+        <!-- Filled by JS -->
+      </div>
+      <div class="add-row">
+        <div class="add-input-wrap">
+          <input type="text" id="new-skill" placeholder="Type a skill to add..." autocomplete="off">
+          <div id="skill-suggestions" class="autocomplete-dropdown"></div>
+        </div>
+        <button id="add-skill-btn" class="btn-add-inline">+</button>
+      </div>
+    </div>
+
+    <!-- Field Keys -->
+    <div class="section">
+      <div class="section-header">
+        <h2>Field Matching Keys</h2>
+        <p class="hint">HTML field names to look for on the page. Add your own if defaults miss a field.</p>
+      </div>
+      <div id="keys-list" class="keys-list">
+        <!-- Filled by JS -->
+      </div>
+      <div class="add-row">
+        <input type="text" id="new-key" placeholder="Add custom key (e.g. technical_skills)..." autocomplete="off">
+        <button id="add-key-btn" class="btn-add-inline">+</button>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button id="save-btn" class="btn-primary">Save</button>
+      <button id="fill-btn" class="btn-fill">Activate Fill Mode</button>
+    </div>
+
+    <div id="status" class="status"></div>
+  </div>
+
+  <script src="../shared/skillsApi.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

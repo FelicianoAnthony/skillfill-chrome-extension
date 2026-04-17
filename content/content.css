@@ -1,0 +1,82 @@
+/* ── App Filler Content Styles ─────────────────────────────── */
+
+/* Overlay highlight on hovered section */
+#appfiller-overlay {
+  position: absolute;
+  border: 2px dashed #2563eb;
+  background: rgba(37, 99, 235, 0.06);
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 2147483646;
+  display: none;
+  transition: top 0.1s, left 0.1s, width 0.1s, height 0.1s;
+}
+
+/* Tooltip above hovered section */
+#appfiller-tooltip {
+  position: absolute;
+  background: #2563eb;
+  color: #fff;
+  font-size: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding: 4px 10px;
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 2147483647;
+  display: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Change cursor when fill mode is active */
+body.appfiller-active,
+body.appfiller-active * {
+  cursor: crosshair !important;
+}
+
+/* Notification toast */
+#appfiller-notification {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 500;
+  z-index: 2147483647;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  animation: appfiller-slide-in 0.3s ease-out;
+  max-width: 400px;
+}
+
+.appfiller-notif-success {
+  background: #059669;
+  color: #fff;
+}
+
+.appfiller-notif-error {
+  background: #dc2626;
+  color: #fff;
+}
+
+.appfiller-notif-warning {
+  background: #d97706;
+  color: #fff;
+}
+
+.appfiller-notif-info {
+  background: #2563eb;
+  color: #fff;
+}
+
+@keyframes appfiller-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
