@@ -127,13 +127,15 @@
 
       const result = await FieldMatcher.fillSection(selectedSection, data.profile);
       if (result.filled > 0) {
-        showNotification(`Filled ${result.filled} of ${result.total} fields`, 'success');
-        // Flash the section green
+        const allAdded = result.skillsAdded >= result.skillsTotal;
+        const type = allAdded ? 'success' : 'warning';
+        const msg = `Added ${result.skillsAdded} of ${result.skillsTotal} skills to ${result.filled} field${result.filled !== 1 ? 's' : ''}`;
+        showNotification(msg, type);
         selectedSection.style.transition = 'outline 0.3s';
-        selectedSection.style.outline = '3px solid #22c55e';
+        selectedSection.style.outline = allAdded ? '3px solid #22c55e' : '3px solid #d97706';
         setTimeout(() => { selectedSection.style.outline = ''; }, 2000);
       } else {
-        showNotification(`No matching fields found (${result.total} fields in section)`, 'warning');
+        showNotification(`No matching fields found (${result.total} fields in section)`, 'error');
       }
     });
   }

@@ -5,10 +5,12 @@ Chrome extension that auto-fills job application skills fields. Hover over a sec
 ## Features
 
 - **Skills list** with autocomplete powered by ESCO, Lightcast, and O*NET APIs
+- **Paste support** — paste a comma/newline-separated list of skills to add them all at once
 - **Customizable field matching keys** — define which form fields to target
 - **Hover-and-click fill** — activate fill mode, hover over a page section, click to fill matching fields
 - **Smart field detection** — handles tag/combobox inputs (Workday, LinkedIn), dropdowns, textareas, and plain text fields
 - **Per-field-type strategies** — tag inputs get skills entered one at a time; textareas get comma-separated lists; selects get matched options
+- **Color-coded notifications** — green when all skills added, amber for partial, red when nothing matched
 
 ## Install
 

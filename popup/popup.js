@@ -100,6 +100,18 @@ function initAutocomplete() {
     }
   });
 
+  input.addEventListener('paste', (e) => {
+    const pasted = (e.clipboardData || window.clipboardData).getData('text');
+    // Split on commas, newlines, semicolons, or tabs
+    const items = pasted.split(/[,;\n\t]+/).map(s => s.trim()).filter(Boolean);
+    if (items.length > 1) {
+      e.preventDefault();
+      items.forEach(addSkill);
+      input.value = '';
+      closeSuggestions();
+    }
+  });
+
   // Track mousedown on dropdown to prevent blur from closing it
   document.getElementById('skill-suggestions').addEventListener('mousedown', () => {
     mouseDownOnDropdown = true;

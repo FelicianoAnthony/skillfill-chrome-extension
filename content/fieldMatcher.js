@@ -448,13 +448,14 @@ const FieldMatcher = (() => {
    *   - <input> (tag/combobox) → enter skills one at a time with Enter key
    *   - <input> (plain text) → comma-separated list
    * 
-   * Returns { filled, total } (async because tag inputs need delays)
+   * Returns { filled, total, skillsAdded, skillsTotal } (async because tag inputs need delays)
    */
   async function fillSection(container, profile) {
     const fields = getFields(container);
     const keys = profile.allKeys || [];
     const skillsList = profile.skills || [];
     let filled = 0;
+    let skillsAdded = 0;
 
     for (const field of fields) {
       if (!fieldMatchesKeys(field, keys)) continue;
@@ -464,26 +465,26 @@ const FieldMatcher = (() => {
       let success = false;
 
       if (tag === 'select' && field.multiple) {
-        // Multi-select: check each option against each skill
         const count = fillMultiSelect(field, skillsList);
         success = count > 0;
+        if (success) skillsAdded += count;
 
       } else if (tag === 'select') {
-        // Single select: find the best matching option for any skill
         success = fillSingleSelect(field, skillsList);
+        if (success) skillsAdded += 1;
 
       } else if (tag === 'textarea' || field.getAttribute('contenteditable') === 'true') {
-        // Textareas & contenteditable: paste all skills as comma-separated
         success = setTextValue(field, skillsList.join(', '));
+        if (success) skillsAdded += skillsList.length;
 
       } else if (tag === 'input' && isTagInput(field)) {
-        // Tag/token/combobox inputs: enter one skill at a time
         const count = await fillTagInput(field, skillsList);
         success = count > 0;
+        if (success) skillsAdded += count;
 
       } else {
-        // Regular text input: comma-separated
         success = setTextValue(field, skillsList.join(', '));
+        if (success) skillsAdded += skillsList.length;
       }
 
       if (success) {
@@ -493,7 +494,7 @@ const FieldMatcher = (() => {
       }
     }
 
-    return { filled, total: fields.length };
+    return { filled, total: fields.length, skillsAdded, skillsTotal: skillsList.length };
   }
 
   return {
